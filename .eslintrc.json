@@ -1,0 +1,114 @@
+{
+  "ignorePatterns": ["**/*.spec.ts"],
+  "extends": ["eslint:recommended", "plugin:prettier/recommended"],
+  "rules": {
+    "curly": ["error", "all"],
+    "eqeqeq": ["error", "smart"],
+    "complexity": ["error", 8],
+    "import/no-extraneous-dependencies": [
+      "error",
+      {
+        "devDependencies": true,
+        "optionalDependencies": false,
+        "peerDependencies": false
+      }
+    ],
+    "no-shadow": [
+      "error",
+      {
+        "hoist": "all"
+      }
+    ],
+    "prefer-const": "error",
+    "import/order": [
+      "error",
+      {
+        "groups": [["external", "builtin"], "internal", ["parent", "sibling", "index"]]
+      }
+    ],
+    "sort-imports": [
+      "error",
+      {
+        "ignoreCase": true,
+        "ignoreDeclarationSort": true,
+        "ignoreMemberSort": false,
+        "memberSyntaxSortOrder": ["none", "all", "multiple", "single"]
+      }
+    ],
+    "padding-line-between-statements": [
+      "error",
+      {
+        "blankLine": "always",
+        "prev": "*",
+        "next": "return"
+      }
+    ],
+    "import/extensions": 0,
+    "@typescript-eslint/explicit-function-return-type": [
+      "error",
+      {
+        "allowExpressions": true
+      }
+    ],
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["common/dist/*"],
+            "message": "imports from common/dist/ not allowed."
+          }
+        ]
+      }
+    ]
+//    "check-file/filename-naming-convention": [
+//      "error",
+//      {
+//        "**/*.{js,ts,tsx}": "KEBAB_CASE"
+//      },
+//      {
+//        "ignoreMiddleExtensions": true
+//      }
+//    ],
+//    "check-file/folder-naming-convention": [
+//      "error",
+//      {
+//        "**/*": "KEBAB_CASE"
+//      }
+//    ]
+  },
+  "root": true,
+  "plugins": ["import", "check-file"],
+  "env": {
+    "browser": true,
+    "es6": true,
+    "node": true
+  },
+  "overrides": [
+    {
+      "files": ["**/*.ts?(x)"],
+      "excludedFiles": ["**/*.spec.ts"],
+      "extends": ["plugin:@typescript-eslint/recommended", "plugin:prettier/recommended"],
+      "parser": "@typescript-eslint/parser",
+      "parserOptions": {
+        "project": "tsconfig.lint.json"
+      },
+      "rules": {
+        "curly": ["error", "all"],
+        "@typescript-eslint/prefer-optional-chain": "error",
+        "no-shadow": "off",
+        "@typescript-eslint/no-shadow": "error",
+        "@typescript-eslint/no-unused-vars": [
+          "error",
+          {
+            "ignoreRestSiblings": true
+          }
+        ],
+        "@typescript-eslint/no-empty-interface": 0,
+        "lines-between-class-members": "off",
+        "@typescript-eslint/lines-between-class-members": "error",
+        "@typescript-eslint/no-namespace": 0
+      }
+    }
+  ]
+}

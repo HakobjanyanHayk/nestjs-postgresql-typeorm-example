@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Прочее",
+    "type": "Other"
+  },
+  {
+    "name": "Аренда помещений",
+    "type": "Rent"
+  },
+  {
+    "name": "Мини-бар",
+    "type": "MiniBar"
+  },
+  {
+    "name": "Спа и процедуры",
+    "type": "Spa"
+  },
+  {
+    "name": "Прачечная и химчистка",
+    "type": "Laundry"
+  },
+  {
+    "name": "Питание",
+    "type": "Food"
+  },
+  {
+    "name": "Развлечения",
+    "type": "Entertainment"
+  },
+  {
+    "name": "Транспорт",
+    "type": "Transport"
+  },
+  {
+    "name": "Экскурсии",
+    "type": "Excursion"
+  },
+  {
+    "name": "Сувениры",
+    "type": "Souvenir"
+  },
+  {
+    "name": "Заезд/выезд",
+    "type": "CheckInOut"
+  }
+]

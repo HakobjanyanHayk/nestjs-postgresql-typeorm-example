@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Недоступен",
+    "type": "unavailable"
+  },
+  {
+    "name": "Ремонт",
+    "type": "repair"
+  },
+  {
+    "name": "Квота",
+    "type": "quote"
+  }
+]

@@ -1,0 +1,66 @@
+version: '3.4'
+
+services:
+  redis-container:
+    image: mirror.gcr.io/redis:7.2
+    environment:
+      - REDIS_PASSWORD=12345678
+    ports:
+      - 6379:6379
+    container_name: redis
+
+  db:
+    image: mirror.gcr.io/postgres:16-alpine
+    environment:
+      - POSTGRES_DB=user-ms
+      - POSTGRES_USER=user-ms
+      - POSTGRES_PASSWORD=user-ms-password
+    volumes:
+      - backend_db-user-ms-data:/var/lib/postgresql/data:rw
+    ports:
+      - '5435:5432'
+    container_name: postgres
+
+  user-ms:
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile
+    container_name: user-ms
+    environment:
+      - TYPEORM_URL=postgres://user-ms:user-ms-password@db:5432/user-ms
+      - JWT_SECRET=aaa
+      - RABBITMQ_URLS=amqp://user:password@rabbitmq:5672
+      - REDIS_HOST=redis
+      - REDIS_PASSWORD="12345678"
+      - REDIS_PORT=6379
+      - NODE_OPTIONS=--max-old-space-size=832 --heapsnapshot-near-heap-limit=1 --diagnostic-dir /tmp/dump
+      - S3_PUBLIC_BUCKET=test
+      - S3_KEY_ID=test
+      - S3_KEY_SECRET=123
+      - NODE_ENV=development
+      - ENCRYPTION_KEY=your-secret-key
+      - LOG_LEVEL=debug
+      - TRACE_COLLECTOR_URL=localhost:4318
+    volumes:
+      - /tmp/dump:/tmp/dump
+    ports:
+      - '8001:8000'
+    depends_on:
+      - db
+      - redis-container
+
+  rabbitmq:
+    image: mirror.gcr.io/rabbitmq:3.12.13
+    environment:
+      - RABBITMQ_DEFAULT_USER=user
+      - RABBITMQ_DEFAULT_PASS=password
+      - RABBITMQ_ENABLED_PLUGINS=rabbitmq_management  
+    ports:
+      - '5672:5672'
+      - '15672:15672'
+    container_name: rabbitmq
+
+volumes:
+  backend_db-user-ms-data: 
+    external: true
+  redis-data: {}
